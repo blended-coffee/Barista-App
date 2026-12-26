@@ -1,6 +1,13 @@
 ### Barista App
 
-Connects Barista POS, Barista KDS (kitchen display) and Barista OSD (order status display) through ERPNext.
+Open-source Frappe app that connects Barista POS to ERPNext, with live kitchen orders, order status screens and POS
+invoice submission.
+
+- **Kitchen orders:** Barista POS sends orders to Barista KDS, the kitchen display.
+- **Order status:** Barista OSD shows customers the progress of their order.
+- **Sales:** submits the Sales Invoices that Barista POS sends, and says why if ERPNext refuses one.
+
+### Users and roles
 
 | Used by | Endpoints | Role its user needs |
 |---|---|---|
@@ -12,7 +19,20 @@ Give each display a user of its own with only that role, and generate its API ke
 A user sees every enabled POS Profile, unless the profile's **Applicable for Users** lists others or the user has User
 Permissions for POS Profile.
 
-Orders are kept as **Barista Kitchen Ticket** records, which a System Manager can read in the desk.
+### What is kept in ERPNext
+
+**Kitchen orders** are **Barista Kitchen Ticket** records, which a System Manager can read in the desk.
+
+**Sales** are ordinary Sales Invoices with *Include Payment* ticked. Barista POS creates them with ERPNext's own API, then
+asks this app to submit those whose total matches the sale.
+
+- **Remarks** link an invoice to its sale: they start with the receipt number and end with `ref` and the start of the
+  order's ID. Don't change either on a draft, as they stop Barista POS from sending a sale twice. The register keeps the
+  invoice's name in its own database.
+- **Allow Zero Valuation Rate** is ticked on the items, so one with no known cost doesn't stop the invoice. Its cost of
+  goods sold is then zero, so receive stock with its cost before selling it.
+- **An invoice that ERPNext refuses to submit** stays a draft, and Barista POS shows the reason. Fix the cause, then press
+  **Send to ERPNext** there again.
 
 ### Installation
 
@@ -47,4 +67,4 @@ Pre-commit is configured to use the following tools for checking and formatting 
 
 ### License
 
-mit
+[MIT](license.txt)
