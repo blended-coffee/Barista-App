@@ -279,3 +279,13 @@ app_license = "mit"
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
 
+
+required_apps = ["erpnext"]
+
+after_install = "barista_app.install.set_up"
+after_migrate = "barista_app.install.set_up"
+
+scheduler_events = {"daily": ["barista_app.kitchen.forget_old_requests"]}
+
+# Every argument of an endpoint is checked against its type.
+require_type_annotated_api_methods = True
