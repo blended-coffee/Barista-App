@@ -1,11 +1,13 @@
 ### Barista App
 
-Open-source Frappe app that connects Barista POS to ERPNext, with live kitchen orders, order status screens and POS
+Open-source Frappe app that connects Barista POS to ERPNext 16, with live kitchen orders, order status screens and POS
 invoice submission.
 
 - **Kitchen orders:** Barista POS sends orders to Barista KDS, the kitchen display.
 - **Order status:** Barista OSD shows customers the progress of their order.
 - **Sales:** submits the Sales Invoices that Barista POS sends, and says why if ERPNext refuses one.
+
+Tested with ERPNext 16, the only version supported.
 
 ### Users and roles
 
@@ -40,7 +42,7 @@ You can install this app using the [bench](https://github.com/frappe/bench) CLI:
 
 ```bash
 cd $PATH_TO_YOUR_BENCH
-bench get-app $URL_OF_THIS_REPO --branch version-16
+bench get-app $URL_OF_THIS_REPO --branch main
 bench install-app barista_app
 ```
 
