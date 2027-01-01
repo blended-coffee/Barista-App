@@ -2,7 +2,7 @@
 
 import frappe
 
-from barista_app import __version__, kitchen, sales
+from barista_app import __version__, kitchen, loyalty, sales
 from barista_app.install import walk_in_customer
 
 
@@ -27,3 +27,9 @@ def send_orders(requests: str | list) -> dict:
 def submit_invoice(name: str) -> dict:
 	frappe.only_for(kitchen.POS_ROLE)
 	return {"api_version": kitchen.API_VERSION, **sales.submit(name)}
+
+
+@frappe.whitelist(methods=["GET"])
+def loyalty_card(pos_profile: str, card: str) -> dict:
+	frappe.only_for(kitchen.POS_ROLE)
+	return {"api_version": kitchen.API_VERSION, **loyalty.look_up(pos_profile, card)}

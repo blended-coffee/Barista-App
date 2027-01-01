@@ -15,6 +15,25 @@ What the displays do with these orders is in the API documents of Barista KDS an
 **`walk_in_customer`** is who to sell to when the POS Profile has no customer. It is empty if that customer was removed
 or disabled.
 
+## GET loyalty_card
+
+`?pos_profile=Main branch&card=90001234`. Whose card it is, by the **Loyalty Card** field of the customer.
+
+```json
+{
+  "api_version": 1, "ok": true, "reason": "", "customer": "CUST-0001", "customer_name": "Maria",
+  "loyalty_program": "Club", "points": 120, "point_value": "0.5", "note": ""
+}
+```
+
+- **`points`** can be used now: those ERPNext has that aren't expired, less those used on draft invoices.
+- **`point_value`** is what one is worth in the company's currency. It is `"0"` if points can't be used, and `note` says why.
+- **`ok: false`** has only a `reason`, for the staff: no such card, or its customer is disabled or has no Loyalty Program
+  for the profile's company.
+
+Barista POS sends the sale for this `customer` and `loyalty_program`. Points that were used go in ERPNext's own fields
+`redeem_loyalty_points`, `loyalty_points` and `loyalty_amount`.
+
 ## POST send_orders
 
 Body: `{"requests": [request]}`, at most 100, oldest first. One request is one press of **Send order**, or one void.
